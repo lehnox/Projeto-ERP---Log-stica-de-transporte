@@ -1,0 +1,38 @@
+<svg width="400" height="200" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Texto "Bioxxi" - sem fundo, transparente -->
+  <text
+    x="200"
+    y="85"
+    textAnchor="middle"
+    fontSize="64"
+    fontWeight="900"
+    fontFamily="Inter, 'Arial Black', Arial, sans-serif"
+    fill="#1A4B7A"
+    stroke="#E0E0E0"
+    strokeWidth="2.5"
+    paintOrder="stroke fill"
+    letterSpacing="0.02em"
+    style="text-rendering: optimizeLegibility;"
+  >
+    Bioxxi
+  </text>
+  
+  <!-- Tagline "EXCELÊNCIA EM ESTERILIZAÇÃO" -->
+  <text
+    x="200"
+    y="150"
+    textAnchor="middle"
+    fontSize="20"
+    fontWeight="600"
+    fontFamily="Inter, Arial, sans-serif"
+    fill="#7F7F7F"
+    stroke="#E0E0E0"
+    strokeWidth="1.8"
+    paintOrder="stroke fill"
+    letterSpacing="0.12em"
+    style="text-rendering: optimizeLegibility;"
+  >
+    EXCELÊNCIA EM ESTERILIZAÇÃO
+  </text>
+</svg>
+

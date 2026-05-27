@@ -1,0 +1,293 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: linear-gradient(to bottom right, #f8fafc, #e0e7ff, #f8fafc);
+    --bg-secondary: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(0, 0, 0, 0.15);
+  }
+
+  .dark {
+    --bg-primary: linear-gradient(135deg, #0a1628 0%, #1a2d4a 50%, #0d1f3c 100%);
+    --bg-secondary: #0f1e32;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94b8db;
+    --text-muted: #5a7fa8;
+    --border-color: rgba(59, 130, 246, 0.2);
+    --glass-bg: rgba(15, 30, 55, 0.9);
+    --glass-border: rgba(59, 130, 246, 0.2);
+  }
+
+  body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-attachment: fixed;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+  }
+  
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+  }
+  
+  .dark .glass-dark {
+    background: rgba(0, 0, 0, 0.3);
+  }
+  
+  .neon-glow {
+    @apply shadow-[0_0_5px_theme(colors.primary.500),0_0_10px_theme(colors.primary.500),0_0_15px_theme(colors.primary.500)];
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600;
+  }
+  
+  .dark .text-gradient {
+    @apply from-blue-300 via-blue-400 to-blue-500;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-2xl;
+  }
+  
+  .dark .card-hover {
+    @apply hover:shadow-primary-500/50;
+  }
+  
+  .glow-effect {
+    @apply relative;
+  }
+  
+  .glow-effect::before {
+    content: '';
+    @apply absolute -inset-1 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg blur opacity-50 -z-10;
+    @apply transition-opacity duration-300;
+  }
+  
+  .glow-effect:hover::before {
+    @apply opacity-75;
+  }
+
+  /* Textos adaptativos */
+  .text-primary {
+    color: var(--text-primary);
+  }
+  
+  .text-secondary {
+    color: var(--text-secondary);
+  }
+  
+  .text-muted {
+    color: var(--text-muted);
+  }
+
+  /* Backgrounds adaptativos */
+  .bg-adaptive {
+    background: var(--bg-secondary);
+  }
+
+  .bg-adaptive-light {
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  .dark .bg-adaptive-light {
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  /* Tabelas adaptativas */
+  .table-header {
+    background: var(--bg-secondary);
+    opacity: 0.8;
+  }
+
+  .dark .table-header {
+    @apply bg-slate-800/50;
+  }
+
+  .table-row {
+    background: var(--bg-secondary);
+  }
+
+  .dark .table-row {
+    @apply bg-slate-900/30;
+  }
+
+  .table-row-hover:hover {
+    background: var(--bg-secondary);
+    opacity: 0.9;
+  }
+
+  .dark .table-row-hover:hover {
+    @apply bg-slate-800/50;
+  }
+}
+
+/* Animações personalizadas */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 1000px 100%;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+@media (min-width: 640px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  opacity: 0.5;
+}
+
+.dark ::-webkit-scrollbar-track {
+  @apply bg-slate-900/50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-blue-500 to-blue-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply from-blue-400 to-blue-500;
+}
+
+/* Melhorias para touch em mobile */
+@media (hover: none) and (pointer: coarse) {
+  .card-hover:hover {
+    transform: none;
+  }
+  
+  .card-hover:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Estilos para formulários adaptativos */
+.form-label {
+  @apply block text-sm font-semibold mb-2;
+  color: var(--text-primary);
+}
+
+.dark .form-label {
+  @apply text-gray-200;
+}
+
+.form-input {
+  @apply w-full px-4 py-2.5 backdrop-blur-sm rounded-lg;
+  @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500;
+  @apply transition-all duration-300;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.dark .form-input {
+  @apply text-white;
+}
+
+.form-input:focus {
+  background: var(--glass-bg);
+  opacity: 0.9;
+}
+
+.form-select {
+  @apply w-full px-4 py-2.5 backdrop-blur-sm rounded-lg;
+  @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500;
+  @apply transition-all duration-300;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+.dark .form-select {
+  @apply text-white;
+}
+
+.form-select:focus {
+  background: var(--glass-bg);
+  opacity: 0.9;
+}
+
+.form-select option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.dark .form-select option {
+  @apply bg-slate-900 text-white;
+}
+
+.form-textarea {
+  @apply w-full px-4 py-2.5 backdrop-blur-sm rounded-lg;
+  @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500;
+  @apply transition-all duration-300 resize-none;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+.form-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.dark .form-textarea {
+  @apply text-white;
+}
+
+.form-textarea:focus {
+  background: var(--glass-bg);
+  opacity: 0.9;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
