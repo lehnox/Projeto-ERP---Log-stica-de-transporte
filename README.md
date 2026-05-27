@@ -1,4 +1,4 @@
-# Dashboard Gerencial de Frota
+# Gerencial de Frota
 
 Sistema completo de gestão de frota com painéis gerenciais, KPIs, rankings e geração de rotas otimizadas.
 
